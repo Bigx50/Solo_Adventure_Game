@@ -58,6 +58,46 @@ export const OutlinedMesh: React.FC<OutlinedMeshProps> = ({
 };
 
 /**
+ * Creates a clean D-shaped cheerful storybook smile geometry (flat/gently curved top, rounded U bottom).
+ */
+function createDSmileGeometry(width = 1, height = 0.62): THREE.ShapeGeometry {
+  const shape = new THREE.Shape();
+  const hw = width * 0.5;
+  shape.moveTo(-hw, 0.08 * height);
+  shape.quadraticCurveTo(0, -0.02 * height, hw, 0.08 * height);
+  shape.quadraticCurveTo(hw * 0.92, -height, 0, -height);
+  shape.quadraticCurveTo(-hw * 0.92, -height, -hw, 0.08 * height);
+  return new THREE.ShapeGeometry(shape, 18);
+}
+
+/**
+ * Creates a clean upper teeth arc inside the D-smile.
+ */
+function createTeethArcGeometry(width = 0.88, height = 0.24): THREE.ShapeGeometry {
+  const shape = new THREE.Shape();
+  const hw = width * 0.5;
+  shape.moveTo(-hw, 0.06 * height);
+  shape.quadraticCurveTo(0, -0.02 * height, hw, 0.06 * height);
+  shape.lineTo(hw * 0.86, -height);
+  shape.quadraticCurveTo(0, -height * 1.12, -hw * 0.86, -height);
+  shape.closePath();
+  return new THREE.ShapeGeometry(shape, 14);
+}
+
+/**
+ * Creates a smooth arched eyebrow pill geometry.
+ */
+function createArchedBrowGeometry(): THREE.ShapeGeometry {
+  const shape = new THREE.Shape();
+  shape.moveTo(-0.5, -0.06);
+  shape.quadraticCurveTo(0, 0.22, 0.5, -0.04);
+  shape.quadraticCurveTo(0.55, 0.08, 0.48, 0.14);
+  shape.quadraticCurveTo(0, 0.42, -0.48, 0.12);
+  shape.quadraticCurveTo(-0.56, 0.04, -0.5, -0.06);
+  return new THREE.ShapeGeometry(shape, 14);
+}
+
+/**
  * Shared reusable primitive geometries so characters have smooth, rounded storybook shapes
  * without recreating BufferGeometries on every render.
  */
@@ -68,10 +108,14 @@ export const SHARED_GEO = {
   capsuleLong: new THREE.CapsuleGeometry(0.5, 1.9, 10, 18),
   cylinder: new THREE.CylinderGeometry(1, 1, 1, 20),
   taperedTorso: new THREE.CylinderGeometry(0.86, 1.0, 1, 22),
+  roundedTorso: new THREE.CapsuleGeometry(0.92, 0.85, 12, 22),
   box: new THREE.BoxGeometry(1, 1, 1),
   torus: new THREE.TorusGeometry(1, 0.22, 12, 24),
   cone: new THREE.ConeGeometry(1, 1, 18),
   hemisphere: new THREE.SphereGeometry(1, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.56),
+  dSmile: createDSmileGeometry(1, 0.62),
+  dTeeth: createTeethArcGeometry(0.88, 0.24),
+  archedBrow: createArchedBrowGeometry(),
 };
 
 export interface StorybookFaceProps {
@@ -87,12 +131,13 @@ export interface StorybookFaceProps {
 
 /**
  * STRICT OUTLINE RULE: Facial features have ZERO ink outlines.
- * Warm dark eyes with crisp catchlights, curved eyebrows, gentle nose, happy smile.
+ * Warm dark oval eyes with crisp catchlights, smooth arched eyebrows, gentle nose,
+ * and cheerful D-shaped open storybook smile matching CFA v3 r2.
  */
 export const StorybookFace: React.FC<StorybookFaceProps> = ({
   headRadius,
   skinColor,
-  eyebrowColor = '#241B18',
+  eyebrowColor = '#2A1D18',
   eyebrowThickness = 1,
   eyeScale = 1,
   mouthMode = 'openSmile',
@@ -100,62 +145,72 @@ export const StorybookFace: React.FC<StorybookFaceProps> = ({
 }) => {
   const eyeMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#1F1613' }), []);
   const whiteMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#FFFFFF' }), []);
-  const browMat = useMemo(() => new THREE.MeshBasicMaterial({ color: eyebrowColor }), [eyebrowColor]);
-  const mouthBgMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#9E3737' }), []);
-  const tongueMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#E36B6B' }), []);
+  const browMat = useMemo(
+    () => new THREE.MeshBasicMaterial({ color: eyebrowColor, side: THREE.DoubleSide }),
+    [eyebrowColor]
+  );
+  const mouthBgMat = useMemo(
+    () => new THREE.MeshBasicMaterial({ color: '#A13A3C', side: THREE.DoubleSide }),
+    []
+  );
+  const tongueMat = useMemo(
+    () => new THREE.MeshBasicMaterial({ color: '#E87373', side: THREE.DoubleSide }),
+    []
+  );
   const blushMat = useMemo(
-    () => new THREE.MeshBasicMaterial({ color: '#F08578', transparent: true, opacity: 0.34 }),
+    () => new THREE.MeshBasicMaterial({ color: '#F08578', transparent: true, opacity: 0.28 }),
     []
   );
   const noseMat = useMemo(() => {
-    const c = new THREE.Color(skinColor).offsetHSL(0, 0.04, -0.05);
+    const c = new THREE.Color(skinColor).offsetHSL(0, 0.04, -0.06);
     return getToonMaterial(`#${c.getHexString()}`);
   }, [skinColor]);
 
-  const z = headRadius * 0.94;
-  const eyeX = headRadius * 0.32;
-  const eyeY = headRadius * 0.08;
-  const es = headRadius * 0.135 * eyeScale;
+  const z = headRadius * 0.945;
+  const eyeX = headRadius * 0.31;
+  const eyeY = headRadius * 0.06;
+  const es = headRadius * 0.14 * eyeScale;
+  const mouthScale = mouthMode === 'cheer' ? 1.15 : 1.0;
 
   return (
     <group>
       {/* Left & Right Eyes (NO outline) */}
       {[-1, 1].map((side) => (
-        <group key={side} position={[side * eyeX, eyeY, z * 0.99]}>
+        <group key={side} position={[side * eyeX, eyeY, z * 0.985]}>
           <mesh
             geometry={SHARED_GEO.sphere}
             material={eyeMat}
-            scale={[es * 0.85, es * 1.15, es * 0.45]}
+            scale={[es * 0.88, es * 1.18, es * 0.42]}
           />
-          {/* Main specular catchlight */}
+          {/* Main bright catchlight */}
           <mesh
             geometry={SHARED_GEO.sphere}
             material={whiteMat}
-            position={[side * es * 0.24, es * 0.36, es * 0.42]}
-            scale={[es * 0.3, es * 0.32, es * 0.2]}
+            position={[side * es * 0.24, es * 0.38, es * 0.4]}
+            scale={[es * 0.32, es * 0.34, es * 0.18]}
           />
           {/* Tiny secondary catchlight */}
           <mesh
             geometry={SHARED_GEO.sphere}
             material={whiteMat}
-            position={[-side * es * 0.22, -es * 0.28, es * 0.4]}
-            scale={[es * 0.14, es * 0.14, es * 0.14]}
+            position={[-side * es * 0.2, -es * 0.3, es * 0.38]}
+            scale={[es * 0.15, es * 0.15, es * 0.14]}
           />
-          {/* Eyebrow (curved pill, NO outline) */}
+          {/* Smooth Arched Eyebrow (NO outline) */}
           <mesh
-            geometry={SHARED_GEO.capsuleShort}
+            geometry={SHARED_GEO.archedBrow}
             material={browMat}
-            position={[0, es * 1.85, -es * 0.15]}
-            rotation={[0, 0, Math.PI / 2 - side * 0.12]}
-            scale={[es * 0.44 * eyebrowThickness, es * 1.15, es * 0.32]}
+            position={[0, es * 1.65, -es * 0.12]}
+            rotation={[0, side * 0.18, -side * 0.06]}
+            scale={[es * 2.1, es * 1.1 * eyebrowThickness, 1]}
           />
           {/* Soft warm cheek blush */}
           {cheeks && (
             <mesh
               geometry={SHARED_GEO.sphere}
               material={blushMat}
-              position={[side * es * 0.85, -es * 1.15, -es * 0.45]}
-              scale={[es * 0.95, es * 0.55, es * 0.2]}
+              position={[side * es * 0.95, -es * 1.18, -es * 0.5]}
+              scale={[es * 0.9, es * 0.48, es * 0.18]}
             />
           )}
         </group>
@@ -165,43 +220,33 @@ export const StorybookFace: React.FC<StorybookFaceProps> = ({
       <mesh
         geometry={SHARED_GEO.sphere}
         material={noseMat}
-        position={[0, -headRadius * 0.08, z * 1.04]}
-        scale={[headRadius * 0.11, headRadius * 0.085, headRadius * 0.095]}
+        position={[0, -headRadius * 0.09, z * 1.035]}
+        scale={[headRadius * 0.1, headRadius * 0.08, headRadius * 0.085]}
       />
 
-      {/* Mouth (NO outline) */}
+      {/* Mouth — Cheerful D-Shaped Storybook Smile (NO outline) */}
       {mouthMode === 'blow' ? (
         <mesh
           geometry={SHARED_GEO.sphere}
           material={mouthBgMat}
-          position={[0, -headRadius * 0.34, z * 0.97]}
-          scale={[headRadius * 0.12, headRadius * 0.12, headRadius * 0.08]}
+          position={[0, -headRadius * 0.32, z * 0.96]}
+          scale={[headRadius * 0.11, headRadius * 0.11, headRadius * 0.07]}
         />
       ) : (
-        <group position={[0, -headRadius * 0.33, z * 0.96]}>
-          {/* Inner warm mouth */}
-          <mesh
-            geometry={SHARED_GEO.sphere}
-            material={mouthBgMat}
-            scale={[
-              headRadius * (mouthMode === 'cheer' ? 0.28 : 0.24),
-              headRadius * (mouthMode === 'cheer' ? 0.18 : 0.135),
-              headRadius * 0.08,
-            ]}
-          />
-          {/* Upper white teeth smile strip */}
-          <mesh
-            geometry={SHARED_GEO.box}
-            material={whiteMat}
-            position={[0, headRadius * 0.055, headRadius * 0.055]}
-            scale={[headRadius * 0.36, headRadius * 0.06, headRadius * 0.04]}
-          />
-          {/* Warm tongue hint */}
+        <group
+          position={[0, -headRadius * 0.26, z * 0.965]}
+          scale={[headRadius * 0.48 * mouthScale, headRadius * 0.44 * mouthScale, 1]}
+        >
+          {/* Warm open D-smile interior */}
+          <mesh geometry={SHARED_GEO.dSmile} material={mouthBgMat} />
+          {/* Crisp white upper teeth arc */}
+          <mesh geometry={SHARED_GEO.dTeeth} material={whiteMat} position={[0, -0.01, 0.005]} />
+          {/* Gentle rosy lower tongue curve */}
           <mesh
             geometry={SHARED_GEO.sphere}
             material={tongueMat}
-            position={[0, -headRadius * 0.06, headRadius * 0.04]}
-            scale={[headRadius * 0.14, headRadius * 0.055, headRadius * 0.05]}
+            position={[0, -0.45, 0.006]}
+            scale={[0.28, 0.12, 0.05]}
           />
         </group>
       )}
@@ -389,7 +434,7 @@ export const BalanceBike: React.FC<{
           outlineThickness={0.12}
         />
       ))}
-      {/* Shiny Silver Bell on Right Handlebar */}
+      {/* Shiny Silver/Gold Bell on Right Handlebar */}
       <OutlinedMesh
         geometry={SHARED_GEO.sphere}
         color="#F2C84B"

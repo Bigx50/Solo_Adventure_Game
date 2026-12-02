@@ -218,6 +218,28 @@ export const CarBoardingCutscene: React.FC = () => {
           scale={[2.0, 0.44, 1.82]}
           noOutline
         />
+        {/* Silver Roof Rack Rails */}
+        {[-0.72, 0.72].map((rz, idx) => (
+          <OutlinedMesh
+            key={`rail-${idx}`}
+            geometry={SHARED_GEO.box}
+            color="#DCE2E8"
+            position={[-0.2, 1.63, rz]}
+            scale={[1.85, 0.06, 0.08]}
+            outlineThickness={0.08}
+          />
+        ))}
+        {/* Side Mirrors */}
+        {[-1.02, 1.02].map((mz, idx) => (
+          <OutlinedMesh
+            key={`mirror-${idx}`}
+            geometry={SHARED_GEO.box}
+            color="#295269"
+            position={[0.75, 1.15, mz]}
+            scale={[0.16, 0.14, 0.22]}
+            outlineThickness={0.12}
+          />
+        ))}
         {/* Animated Tailgate / Trunk Door (at -X rear) */}
         <group ref={trunkRef} position={[-2.0, 1.48, 0]}>
           <OutlinedMesh
@@ -238,29 +260,41 @@ export const CarBoardingCutscene: React.FC = () => {
             outlineThickness={0.04}
           />
         </group>
-        {/* 4 Wheels */}
+        {/* 4 Wheels with Alloy Hubcaps */}
         {[
           [-1.3, 0.34, 0.96],
           [1.3, 0.34, 0.96],
           [-1.3, 0.34, -0.96],
           [1.3, 0.34, -0.96],
         ].map(([x, y, z], i) => (
-          <OutlinedMesh
-            key={i}
-            geometry={SHARED_GEO.cylinder}
-            color="#282A30"
-            position={[x, y, z]}
-            rotation={[Math.PI / 2, 0, 0]}
-            scale={[0.35, 0.24, 0.35]}
-            outlineThickness={0.08}
-          />
+          <group key={i} position={[x, y, z]}>
+            <OutlinedMesh
+              geometry={SHARED_GEO.cylinder}
+              color="#282A30"
+              rotation={[Math.PI / 2, 0, 0]}
+              scale={[0.35, 0.24, 0.35]}
+              outlineThickness={0.08}
+            />
+            <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, z > 0 ? 0.13 : -0.13]}>
+              <cylinderGeometry args={[0.18, 0.18, 0.03, 14]} />
+              <meshToonMaterial color="#D6DCE3" />
+            </mesh>
+          </group>
         ))}
-        {/* Headlights (flash on key fob chirp!) */}
+        {/* Headlights (flash + golden glow halo on key fob chirp!) */}
         {[-0.65, 0.65].map((z, i) => (
-          <mesh key={i} position={[2.07, 0.78, z]}>
-            <boxGeometry args={[0.08, 0.22, 0.32]} />
-            <meshBasicMaterial color={headlightsFlash ? '#FFF7A6' : '#E8E3C8'} />
-          </mesh>
+          <group key={i} position={[2.07, 0.78, z]}>
+            <mesh>
+              <boxGeometry args={[0.08, 0.22, 0.32]} />
+              <meshBasicMaterial color={headlightsFlash ? '#FFF7A6' : '#E8E3C8'} />
+            </mesh>
+            {headlightsFlash && (
+              <mesh position={[0.18, 0, 0]}>
+                <sphereGeometry args={[0.42, 12, 12]} />
+                <meshBasicMaterial color="#FFF49E" transparent opacity={0.55} />
+              </mesh>
+            )}
+          </group>
         ))}
         {/* Taillights */}
         {[-0.68, 0.68].map((z, i) => (

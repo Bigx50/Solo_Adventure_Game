@@ -160,20 +160,20 @@ export const Owen: React.FC<OwenProps> = ({
           </group>
         </group>
 
-        {/* TORSO — Charcoal Zip Hoodie (#2E3038 exact) */}
+        {/* TORSO — Charcoal Zip Hoodie (#2E3038 exact, rounded shoulders) */}
         <OutlinedMesh
-          geometry={SHARED_GEO.taperedTorso}
+          geometry={SHARED_GEO.roundedTorso}
           color={PALETTE.owen.charcoal}
-          position={[0, 0.49, 0]}
-          scale={[0.195, 0.3, 0.16]}
+          position={[0, 0.495, 0]}
+          scale={[0.195, 0.145, 0.16]}
           outlineThickness={0.06}
         />
         {/* Hoodie Zipper Strip */}
         <OutlinedMesh
           geometry={SHARED_GEO.box}
           color="#7A808D"
-          position={[0, 0.49, 0.155]}
-          scale={[0.015, 0.27, 0.015]}
+          position={[0, 0.49, 0.16]}
+          scale={[0.015, 0.25, 0.015]}
           noOutline
         />
         {/* Draped Hood Collar behind Neck */}
@@ -182,57 +182,59 @@ export const Owen: React.FC<OwenProps> = ({
           color={PALETTE.owen.charcoal}
           position={[0, 0.62, -0.02]}
           rotation={[Math.PI / 2 + 0.2, 0, 0]}
-          scale={[0.12, 0.11, 0.1]}
+          scale={[0.115, 0.105, 0.095]}
           outlineThickness={0.09}
         />
 
         {/* RIGHT ARM (-X) */}
-        <group ref={rightArmRef} position={[-0.185, 0.585, 0]}>
+        <group ref={rightArmRef} position={[-0.17, 0.57, 0]}>
           <OutlinedMesh
             geometry={SHARED_GEO.capsuleShort}
             color={PALETTE.owen.charcoal}
-            position={[0, -0.105, 0]}
-            scale={[0.1, 0.13, 0.1]}
+            position={[-0.015, -0.1, 0]}
+            rotation={[0, 0, -0.08]}
+            scale={[0.098, 0.128, 0.098]}
             outlineThickness={0.11}
           />
           {/* Warm Peach/Orange Cuff Trim */}
           <OutlinedMesh
             geometry={SHARED_GEO.cylinder}
             color={PALETTE.owen.cuffAccent}
-            position={[0, -0.19, 0]}
-            scale={[0.054, 0.032, 0.054]}
+            position={[-0.025, -0.185, 0]}
+            scale={[0.052, 0.032, 0.052]}
             noOutline
           />
           <OutlinedMesh
             geometry={SHARED_GEO.sphere}
             color={skin}
-            position={[0, -0.23, 0.01]}
-            scale={[0.054, 0.056, 0.048]}
+            position={[-0.028, -0.225, 0.01]}
+            scale={[0.052, 0.054, 0.046]}
             outlineThickness={0.16}
           />
         </group>
 
         {/* LEFT ARM (+X) */}
-        <group ref={leftArmRef} position={[0.185, 0.585, 0]}>
+        <group ref={leftArmRef} position={[0.17, 0.57, 0]}>
           <OutlinedMesh
             geometry={SHARED_GEO.capsuleShort}
             color={PALETTE.owen.charcoal}
-            position={[0, -0.105, 0]}
-            scale={[0.1, 0.13, 0.1]}
+            position={[0.015, -0.1, 0]}
+            rotation={[0, 0, 0.08]}
+            scale={[0.098, 0.128, 0.098]}
             outlineThickness={0.11}
           />
           <OutlinedMesh
             geometry={SHARED_GEO.cylinder}
             color={PALETTE.owen.cuffAccent}
-            position={[0, -0.19, 0]}
-            scale={[0.054, 0.032, 0.054]}
+            position={[0.025, -0.185, 0]}
+            scale={[0.052, 0.032, 0.052]}
             noOutline
           />
           <OutlinedMesh
             geometry={SHARED_GEO.sphere}
             color={skin}
-            position={[0, -0.23, 0.01]}
-            scale={[0.054, 0.056, 0.048]}
+            position={[0.028, -0.225, 0.01]}
+            scale={[0.052, 0.054, 0.046]}
             outlineThickness={0.16}
           />
         </group>

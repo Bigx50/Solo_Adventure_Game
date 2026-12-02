@@ -106,45 +106,47 @@ export const Sibling: React.FC<SiblingProps> = ({
           </group>
         ))}
 
-        {/* TORSO — Distinct Relatives Palette Hue */}
+        {/* TORSO — Distinct Relatives Palette Hue (rounded storybook shoulders) */}
         <OutlinedMesh
-          geometry={SHARED_GEO.taperedTorso}
+          geometry={SHARED_GEO.roundedTorso}
           color={shirtColor}
           position={[0, 0.92, 0]}
-          scale={[0.245, 0.45, 0.185]}
+          scale={[0.25, 0.215, 0.185]}
           outlineThickness={0.055}
         />
 
         {/* ARMS */}
-        <group ref={rightArmRef} position={[-0.24, 1.08, 0]}>
+        <group ref={rightArmRef} position={[-0.22, 1.05, 0]}>
           <OutlinedMesh
             geometry={SHARED_GEO.capsuleLong}
             color={shirtColor}
-            position={[0, -0.18, 0]}
-            scale={[0.125, 0.155, 0.125]}
+            position={[-0.02, -0.18, 0]}
+            rotation={[0, 0, -0.07]}
+            scale={[0.12, 0.155, 0.12]}
             outlineThickness={0.09}
           />
           <OutlinedMesh
             geometry={SHARED_GEO.sphere}
             color={spec.skin}
-            position={[0, -0.42, 0.01]}
-            scale={[0.07, 0.074, 0.06]}
+            position={[-0.032, -0.41, 0.01]}
+            scale={[0.068, 0.072, 0.058]}
             outlineThickness={0.14}
           />
         </group>
-        <group ref={leftArmRef} position={[0.24, 1.08, 0]}>
+        <group ref={leftArmRef} position={[0.22, 1.05, 0]}>
           <OutlinedMesh
             geometry={SHARED_GEO.capsuleLong}
             color={shirtColor}
-            position={[0, -0.18, 0]}
-            scale={[0.125, 0.155, 0.125]}
+            position={[0.02, -0.18, 0]}
+            rotation={[0, 0, 0.07]}
+            scale={[0.12, 0.155, 0.12]}
             outlineThickness={0.09}
           />
           <OutlinedMesh
             geometry={SHARED_GEO.sphere}
             color={spec.skin}
-            position={[0, -0.42, 0.01]}
-            scale={[0.07, 0.074, 0.06]}
+            position={[0.032, -0.41, 0.01]}
+            scale={[0.068, 0.072, 0.058]}
             outlineThickness={0.14}
           />
         </group>

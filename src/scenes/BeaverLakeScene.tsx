@@ -755,6 +755,24 @@ export const BeaverLakeScene: React.FC = () => {
         <planeGeometry args={[56, 16]} />
         <meshToonMaterial color="#46A6D6" />
       </mesh>
+      {/* Subtle shimmering water highlight bands */}
+      {[-8, 0, 8].map((x, idx) => (
+        <mesh key={`shimmer-${idx}`} rotation={[-Math.PI / 2, 0, 0]} position={[x, -0.04, 17.5 + (idx % 2) * 1.6]}>
+          <planeGeometry args={[4.5, 0.22]} />
+          <meshBasicMaterial color="#9AE1FF" transparent opacity={0.45} />
+        </mesh>
+      ))}
+      {/* Shore Fishing Blocks (classic Beaver Lake shoreline blocks) */}
+      {[-5.2, -3.6, 3.6, 5.2].map((x, i) => (
+        <OutlinedMesh
+          key={`block-${i}`}
+          geometry={SHARED_GEO.box}
+          color="#B7B3A8"
+          position={[x, 0.22, 12.6]}
+          scale={[1.1, 0.44, 0.8]}
+          outlineThickness={0.04}
+        />
+      ))}
       {/* Lily Pads on Beaver Lake */}
       {[
         [-4.5, 16.5],
@@ -768,7 +786,7 @@ export const BeaverLakeScene: React.FC = () => {
         </mesh>
       ))}
 
-      {/* Wooden Fishing Dock (Starting Landmark) */}
+      {/* Wooden Fishing Dock (Starting Landmark with plank detail) */}
       <group position={[0, 0, 13.8]}>
         <OutlinedMesh
           geometry={SHARED_GEO.box}
@@ -777,6 +795,12 @@ export const BeaverLakeScene: React.FC = () => {
           scale={[4.2, 0.16, 5.4]}
           outlineThickness={0.015}
         />
+        {[-2.0, -1.2, -0.4, 0.4, 1.2, 2.0].map((pz, i) => (
+          <mesh key={i} position={[0, 0.165, pz]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[4.1, 0.05]} />
+            <meshBasicMaterial color="#754D31" />
+          </mesh>
+        ))}
         {[-1.95, 1.95].map((x) =>
           [-2.2, 0, 2.2].map((z) => (
             <OutlinedMesh
@@ -790,6 +814,56 @@ export const BeaverLakeScene: React.FC = () => {
           ))
         )}
       </group>
+
+      {/* Wooden Park Trailhead Sign beside the Dock */}
+      <group position={[3.0, 0, 10.6]} rotation={[0, -0.3, 0]}>
+        <OutlinedMesh
+          geometry={SHARED_GEO.cylinder}
+          color="#6D472B"
+          position={[-0.45, 0.65, 0]}
+          scale={[0.07, 1.3, 0.07]}
+          outlineThickness={0.16}
+        />
+        <OutlinedMesh
+          geometry={SHARED_GEO.cylinder}
+          color="#6D472B"
+          position={[0.45, 0.65, 0]}
+          scale={[0.07, 1.3, 0.07]}
+          outlineThickness={0.16}
+        />
+        <OutlinedMesh
+          geometry={SHARED_GEO.box}
+          color="#2D6A4F"
+          position={[0, 1.12, 0]}
+          scale={[1.3, 0.56, 0.1]}
+          outlineThickness={0.05}
+        />
+        <mesh position={[0, 1.12, 0.06]}>
+          <planeGeometry args={[1.05, 0.36]} />
+          <meshBasicMaterial color="#F7EED7" />
+        </mesh>
+      </group>
+
+      {/* Cheerful Trailside Wildflowers */}
+      {[
+        [-3.0, 8.2, '#FFE066'],
+        [3.1, 5.4, '#FF8FB1'],
+        [-3.2, -3.5, '#FFE066'],
+        [3.0, -7.2, '#9AD4FF'],
+        [-3.4, -14.8, '#FF8FB1'],
+        [3.5, -16.0, '#FFE066'],
+      ].map(([fx, fz, fc], idx) => (
+        <group key={`flower-${idx}`} position={[fx as number, 0.12, fz as number]}>
+          <mesh>
+            <sphereGeometry args={[0.14, 10, 10]} />
+            <meshToonMaterial color={fc as string} />
+          </mesh>
+          <mesh position={[0.2, -0.02, 0.16]}>
+            <sphereGeometry args={[0.11, 10, 10]} />
+            <meshToonMaterial color="#FFFFFF" />
+          </mesh>
+        </group>
+      ))}
 
       {/* Paved Lakeside Walking Trail */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, -3.5]} receiveShadow>
@@ -881,10 +955,10 @@ export const BeaverLakeScene: React.FC = () => {
         />
       </group>
 
-      {/* LANDMARK: Colorful Park Playground (East side of trail) */}
+      {/* LANDMARK: Colorful Park Playground + Swing Set (East side of trail) */}
       <group position={[8.2, 0, -4.5]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
-          <planeGeometry args={[5.5, 5.5]} />
+          <planeGeometry args={[6.4, 6.2]} />
           <meshToonMaterial color="#E5CA8E" />
         </mesh>
         {/* Play Tower */}
@@ -912,6 +986,45 @@ export const BeaverLakeScene: React.FC = () => {
           scale={[2.2, 0.12, 0.7]}
           outlineThickness={0.035}
         />
+        {/* Mini Swing Set Frame */}
+        <group position={[0.2, 0, 2.1]}>
+          <OutlinedMesh
+            geometry={SHARED_GEO.cylinder}
+            color="#2E8B57"
+            position={[-1.0, 1.0, 0]}
+            scale={[0.07, 2.0, 0.07]}
+            outlineThickness={0.18}
+          />
+          <OutlinedMesh
+            geometry={SHARED_GEO.cylinder}
+            color="#2E8B57"
+            position={[1.0, 1.0, 0]}
+            scale={[0.07, 2.0, 0.07]}
+            outlineThickness={0.18}
+          />
+          <OutlinedMesh
+            geometry={SHARED_GEO.cylinder}
+            color="#2E8B57"
+            position={[0, 2.0, 0]}
+            rotation={[0, 0, Math.PI / 2]}
+            scale={[0.07, 2.1, 0.07]}
+            outlineThickness={0.18}
+          />
+          <OutlinedMesh
+            geometry={SHARED_GEO.box}
+            color="#E05246"
+            position={[-0.35, 0.65, 0]}
+            scale={[0.42, 0.06, 0.24]}
+            outlineThickness={0.08}
+          />
+          <OutlinedMesh
+            geometry={SHARED_GEO.box}
+            color="#E05246"
+            position={[0.35, 0.65, 0]}
+            scale={[0.42, 0.06, 0.24]}
+            outlineThickness={0.08}
+          />
+        </group>
       </group>
 
       {/* LANDMARK: Wetland Cattails (West side near boss clearing) */}
@@ -972,14 +1085,32 @@ export const BeaverLakeScene: React.FC = () => {
           lukaGiggle={giggleVis}
           invulnerable={invulnVis}
         />
-        {/* Super Mom Wave Shockwave Ring */}
+        {/* Super Mom Wave Double-Ring Golden & Emerald Aura */}
         {waveActive && (
-          <mesh ref={waveRingRef} position={[0, 0.75, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-            <ringGeometry args={[0.72, 1.0, 32]} />
-            <meshBasicMaterial color="#FFE56B" transparent opacity={0.85} side={THREE.DoubleSide} />
-          </mesh>
+          <group position={[0, 0.75, 0]}>
+            <mesh ref={waveRingRef} rotation={[-Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[0.72, 1.0, 32]} />
+              <meshBasicMaterial color="#FFE56B" transparent opacity={0.88} side={THREE.DoubleSide} />
+            </mesh>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[2.2, 2.2, 1]}>
+              <ringGeometry args={[0.85, 0.96, 32]} />
+              <meshBasicMaterial color="#52D681" transparent opacity={0.55} side={THREE.DoubleSide} />
+            </mesh>
+          </group>
         )}
       </group>
+
+      {/* Phase 2 Visible Wind-Gust Streaks blowing south from Cloud Monster */}
+      {bossVisState === 'gust' && (
+        <group position={[bossPosVis[0], 1.1, bossPosVis[2] + 3.2]}>
+          {[-1.8, -0.6, 0.6, 1.8].map((wx, i) => (
+            <mesh key={i} position={[wx, (i % 2) * 0.45, i * 0.5]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.04, 0.08, 3.8, 8]} />
+              <meshBasicMaterial color="#CFEFFF" transparent opacity={0.62} />
+            </mesh>
+          ))}
+        </group>
+      )}
 
       {/* Companions: Long & Owen (on Balance Bike) */}
       <group ref={longGroupRef} position={[2.2, 0, 13.4]}>

@@ -421,9 +421,57 @@ export const BirthdayPartyScene: React.FC = () => {
             ))}
           </group>
         )}
+
+        {/* Visible Breath Wind Stream while Chia blows out the candles */}
+        {candleLit && isBlowing && (
+          <group position={[0, 1.52, -0.45]}>
+            {[0, 1, 2].map((i) => (
+              <mesh key={i} position={[(i - 1) * 0.08, 0, i * 0.16]} rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.015, 0.04, 0.35, 8]} />
+                <meshBasicMaterial color="#E6F7FF" transparent opacity={0.65} />
+              </mesh>
+            ))}
+          </group>
+        )}
       </group>
 
-      {/* Core Family Gathered Around the Birthday Cake (Owen CAP-OFF variant!) */}
+      {/* Cozy Wrapped Birthday Gift Boxes with Gold Ribbons */}
+      {lightsOn && (
+        <group position={[-1.95, 0, 0.65]}>
+          <OutlinedMesh
+            geometry={SHARED_GEO.box}
+            color="#E05E9C"
+            position={[0, 0.24, 0]}
+            scale={[0.52, 0.48, 0.52]}
+            outlineThickness={0.04}
+          />
+          <OutlinedMesh
+            geometry={SHARED_GEO.box}
+            color="#FFE066"
+            position={[0, 0.25, 0]}
+            scale={[0.55, 0.5, 0.1]}
+            noOutline
+          />
+          <OutlinedMesh
+            geometry={SHARED_GEO.box}
+            color="#3E98D4"
+            position={[0.52, 0.18, 0.22]}
+            rotation={[0, 0.35, 0]}
+            scale={[0.38, 0.36, 0.38]}
+            outlineThickness={0.05}
+          />
+          <OutlinedMesh
+            geometry={SHARED_GEO.box}
+            color="#FFE066"
+            position={[0.52, 0.19, 0.22]}
+            rotation={[0, 0.35, 0]}
+            scale={[0.4, 0.38, 0.08]}
+            noOutline
+          />
+        </group>
+      )}
+
+      {/* Core Family Gathered Around the Birthday Cake (Owen CAP-OFF + Luka clearly visible clapping!) */}
       <Chia
         position={[0, 0, -1.05]}
         rotation={[0, 0, 0]}
@@ -436,20 +484,21 @@ export const BirthdayPartyScene: React.FC = () => {
         }
       />
       <Long
-        position={[-1.08, 0, -0.65]}
+        position={[-1.12, 0, -0.58]}
         rotation={[0, 0.45, 0]}
         animState={partyPhase === 'CELEBRATE' || partyPhase === 'SURPRISE' ? 'cheer' : 'idle'}
       />
       <Owen
-        position={[1.05, 0, -0.45]}
-        rotation={[0, -0.5, 0]}
+        position={[1.08, 0, -0.35]}
+        rotation={[0, -0.52, 0]}
         capOff
         animState={partyPhase === 'CELEBRATE' || partyPhase === 'SURPRISE' ? 'cheer' : 'idle'}
       />
+      {/* Luka clearly visible in front-left beside Long & birthday gifts, clapping joyfully */}
       <Luka
-        position={[0.55, 0, -1.0]}
-        rotation={[0, -0.25, 0]}
-        animState={partyPhase === 'CELEBRATE' || partyPhase === 'SURPRISE' ? 'clap' : 'idle'}
+        position={[-1.25, 0, 0.72]}
+        rotation={[0, 0.55, 0]}
+        animState={partyPhase === 'CELEBRATE' || partyPhase === 'SURPRISE' || partyPhase === 'CAKE' ? 'clap' : 'idle'}
       />
 
       {/* ALL 10 SIBLINGS in their 10 distinct Relatives palette hues! */}

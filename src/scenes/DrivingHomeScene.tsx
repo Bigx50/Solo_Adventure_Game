@@ -386,6 +386,24 @@ export const DrivingHomeScene: React.FC = () => {
       <directionalLight position={[-8, 12, 6]} intensity={1.1} color="#FFB878" castShadow />
       <hemisphereLight args={['#9E8EC4', '#3F5243', 0.45]} />
 
+      {/* Twilight Moon & Twinkling First Stars */}
+      <mesh position={[14, 15, -52]}>
+        <sphereGeometry args={[2.1, 18, 18]} />
+        <meshBasicMaterial color="#FFF3B8" />
+      </mesh>
+      {[
+        [-18, 16, -48],
+        [-9, 19, -54],
+        [3, 17, -50],
+        [21, 13, -49],
+        [-24, 12, -46],
+      ].map(([sx, sy, sz], i) => (
+        <mesh key={`star-${i}`} position={[sx, sy, sz]}>
+          <octahedronGeometry args={[0.22, 0]} />
+          <meshBasicMaterial color="#FFF8D6" />
+        </mesh>
+      ))}
+
       {/* Ground & 3-Lane Neighborhood Road */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, -32]}>
         <planeGeometry args={[70, 110]} />
@@ -422,7 +440,27 @@ export const DrivingHomeScene: React.FC = () => {
               </group>
             ))}
 
-            {/* Cozy Minnesota Houses & Trees on Left & Right */}
+            {/* Cozy Minnesota Sidewalk Trees */}
+            {[-6.8, 6.8].map((tx, side) => (
+              <group key={`tree-${side}`} position={[tx, 0, side === 0 ? 3.2 : -3.2]}>
+                <OutlinedMesh
+                  geometry={SHARED_GEO.cylinder}
+                  color="#5E3E29"
+                  position={[0, 0.8, 0]}
+                  scale={[0.18, 1.6, 0.18]}
+                  outlineThickness={0.1}
+                />
+                <OutlinedMesh
+                  geometry={SHARED_GEO.sphere}
+                  color={(idx + side) % 2 === 0 ? '#3E7A48' : '#B86E34'}
+                  position={[0, 2.0, 0]}
+                  scale={[0.92, 0.88, 0.92]}
+                  outlineThickness={0.04}
+                />
+              </group>
+            ))}
+
+            {/* Cozy Minnesota Houses on Left & Right */}
             <group position={[-10.5, 0, -2]}>
               <OutlinedMesh
                 geometry={SHARED_GEO.box}
@@ -520,10 +558,37 @@ export const DrivingHomeScene: React.FC = () => {
           scale={[1.7, 0.56, 2.15]}
           outlineThickness={0.02}
         />
+        {/* Silver Roof Rack Rails */}
+        {[-0.68, 0.68].map((rx, i) => (
+          <OutlinedMesh
+            key={`srail-${i}`}
+            geometry={SHARED_GEO.box}
+            color="#DCE2E8"
+            position={[rx, 1.6, 0.2]}
+            scale={[0.08, 0.06, 1.85]}
+            outlineThickness={0.08}
+          />
+        ))}
+        {/* Side Mirrors */}
+        {[-1.02, 1.02].map((mx, i) => (
+          <OutlinedMesh
+            key={`smirror-${i}`}
+            geometry={SHARED_GEO.box}
+            color="#295269"
+            position={[mx, 1.14, -0.75]}
+            scale={[0.22, 0.14, 0.16]}
+            outlineThickness={0.12}
+          />
+        ))}
         {/* Rear Window */}
         <mesh position={[0, 1.28, 1.29]}>
           <planeGeometry args={[1.38, 0.42]} />
           <meshBasicMaterial color="#B5D9EE" />
+        </mesh>
+        {/* Minnesota License Plate */}
+        <mesh position={[0, 0.62, 1.97]}>
+          <planeGeometry args={[0.48, 0.22]} />
+          <meshBasicMaterial color="#F2F6FA" />
         </mesh>
         {/* Glowing Taillights */}
         {[-0.68, 0.68].map((x, i) => (

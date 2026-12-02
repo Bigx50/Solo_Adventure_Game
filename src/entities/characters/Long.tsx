@@ -133,12 +133,12 @@ export const Long: React.FC<LongProps> = ({
           outlineThickness={0.05}
         />
 
-        {/* TORSO — Heather-Grey Half-Zip Pullover */}
+        {/* TORSO — Heather-Grey Half-Zip Pullover (smooth rounded storybook shoulders) */}
         <OutlinedMesh
-          geometry={SHARED_GEO.taperedTorso}
+          geometry={SHARED_GEO.roundedTorso}
           color={PALETTE.long.pullover}
-          position={[0, 1.04, 0]}
-          scale={[0.28, 0.5, 0.205]}
+          position={[0, 1.05, 0]}
+          scale={[0.29, 0.24, 0.215]}
           outlineThickness={0.048}
         />
         {/* Ribbed Hem */}
@@ -146,7 +146,7 @@ export const Long: React.FC<LongProps> = ({
           geometry={SHARED_GEO.cylinder}
           color={PALETTE.long.pulloverDark}
           position={[0, 0.8, 0]}
-          scale={[0.275, 0.055, 0.2]}
+          scale={[0.265, 0.055, 0.195]}
           noOutline
         />
         {/* Folded Half-Zip Collar */}
@@ -155,95 +155,83 @@ export const Long: React.FC<LongProps> = ({
           color={PALETTE.long.pullover}
           position={[0, 1.29, 0.0]}
           rotation={[Math.PI / 2, 0, 0]}
-          scale={[0.145, 0.125, 0.14]}
+          scale={[0.135, 0.115, 0.12]}
           outlineThickness={0.07}
         />
         {/* White Undershirt V-Neck Peek */}
         <OutlinedMesh
           geometry={SHARED_GEO.cone}
           color={PALETTE.long.undershirt}
-          position={[0, 1.24, 0.175]}
+          position={[0, 1.24, 0.18]}
           rotation={[Math.PI, 0, 0]}
-          scale={[0.075, 0.11, 0.03]}
+          scale={[0.072, 0.105, 0.03]}
           noOutline
         />
         {/* Half-Zip Line & Zipper Pull */}
         <OutlinedMesh
           geometry={SHARED_GEO.box}
           color={PALETTE.long.zipper}
-          position={[0, 1.14, 0.195]}
-          scale={[0.016, 0.16, 0.015]}
+          position={[0, 1.13, 0.205]}
+          scale={[0.016, 0.17, 0.015]}
           noOutline
         />
         <OutlinedMesh
           geometry={SHARED_GEO.box}
           color={PALETTE.long.zipper}
-          position={[0.01, 1.07, 0.205]}
+          position={[0.01, 1.06, 0.215]}
           rotation={[0, 0, 0.25]}
           scale={[0.024, 0.045, 0.015]}
           noOutline
         />
 
-        {/* RIGHT ARM (-X) */}
-        <group ref={rightArmRef} position={[-0.275, 1.21, 0]}>
-          <OutlinedMesh
-            geometry={SHARED_GEO.sphere}
-            color={PALETTE.long.pullover}
-            scale={[0.105, 0.1, 0.1]}
-            noOutline
-          />
+        {/* RIGHT ARM (-X) — Seamless natural shoulder flow */}
+        <group ref={rightArmRef} position={[-0.255, 1.18, 0]}>
           <OutlinedMesh
             geometry={SHARED_GEO.capsuleLong}
             color={PALETTE.long.pullover}
-            position={[-0.015, -0.21, 0]}
-            rotation={[0, 0, -0.05]}
-            scale={[0.14, 0.175, 0.14]}
+            position={[-0.03, -0.2, 0]}
+            rotation={[0, 0, -0.07]}
+            scale={[0.135, 0.175, 0.135]}
             outlineThickness={0.08}
           />
           <OutlinedMesh
             geometry={SHARED_GEO.cylinder}
             color={PALETTE.long.pulloverDark}
-            position={[-0.025, -0.41, 0]}
-            scale={[0.075, 0.045, 0.075]}
+            position={[-0.045, -0.39, 0]}
+            scale={[0.072, 0.042, 0.072]}
             noOutline
           />
           <OutlinedMesh
             geometry={SHARED_GEO.sphere}
             color={skin}
-            position={[-0.025, -0.48, 0.015]}
-            scale={[0.08, 0.086, 0.07]}
+            position={[-0.05, -0.46, 0.015]}
+            scale={[0.078, 0.084, 0.068]}
             outlineThickness={0.13}
           />
         </group>
 
         {/* LEFT ARM (+X) */}
-        <group ref={leftArmRef} position={[0.275, 1.21, 0]}>
-          <OutlinedMesh
-            geometry={SHARED_GEO.sphere}
-            color={PALETTE.long.pullover}
-            scale={[0.105, 0.1, 0.1]}
-            noOutline
-          />
+        <group ref={leftArmRef} position={[0.255, 1.18, 0]}>
           <OutlinedMesh
             geometry={SHARED_GEO.capsuleLong}
             color={PALETTE.long.pullover}
-            position={[0.015, -0.21, 0]}
-            rotation={[0, 0, 0.05]}
-            scale={[0.14, 0.175, 0.14]}
+            position={[0.03, -0.2, 0]}
+            rotation={[0, 0, 0.07]}
+            scale={[0.135, 0.175, 0.135]}
             outlineThickness={0.08}
           />
           <OutlinedMesh
             geometry={SHARED_GEO.cylinder}
             color={PALETTE.long.pulloverDark}
-            position={[0.025, -0.41, 0]}
-            scale={[0.075, 0.045, 0.075]}
+            position={[0.045, -0.39, 0]}
+            scale={[0.072, 0.042, 0.072]}
             noOutline
           />
           <OutlinedMesh
             geometry={SHARED_GEO.sphere}
             color={skin}
-            position={[0.025, -0.48, 0.015]}
-            scale={[0.08, 0.086, 0.07]}
+            position={[0.05, -0.46, 0.015]}
+            scale={[0.078, 0.084, 0.068]}
             outlineThickness={0.13}
           />
         </group>
