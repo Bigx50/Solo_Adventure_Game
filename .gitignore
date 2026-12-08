@@ -1,6 +1,12 @@
-node_modules
-dist
-dist-ssr
-*.local
-*.tsbuildinfo
+# Godot 4 specific ignores
+.godot/
+*.translation
+export_presets.cfg
+*.import.tmp
+
+# OS & editor junk
+node_modules/
 .DS_Store
+Thumbs.db
+*.swp
+*.log

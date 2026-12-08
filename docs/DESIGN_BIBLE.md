@@ -1,187 +1,44 @@
-# Chia's Solo Adventure — Design Bible (`DESIGN_BIBLE.md`)
+# Chia's Solo Adventure — Design Bible (`DESIGN_BIBLE.md`) — Godot 4 Forward+ AAA Edition
 
-> **Project:** Chia's Solo Adventure (3D Family Action-Adventure)
-> **Art Reference:** `docs/references/Solo Adventure.jpg` (`CFA v3 r2 | Direction A: Refined`)
-> **Engine Stack:** Vite + React + TypeScript + Three.js (`@react-three/fiber`, `@react-three/drei`) + Zustand
+> **Project:** Chia's Solo Adventure (Photorealistic 3D Family Action-Adventure)
+> **Branch:** `godot4-aaa` (Web Three.js Storybook Edition preserved on `main`)
+> **Engine Stack:** Godot 4.3+ Forward+ (Vulkan / D3D12) + GDScript
+> **Art Direction:** Full Photorealistic AAA World & 7-Head Humans + "Detective Pikachu" Playful Contrast VFX
+> **Outfit & Color Reference:** `docs/references/Solo Adventure.jpg` (`CFA v3 r2`)
 > **Target Audience:** Chia, Long, Owen, Luka, and extended family (accessible, forgiving, joyful)
 
 ---
 
-## 1. Core Concept & Story Beats
+## 1. Visual Overhaul Pillar: Photorealistic AAA + Playful Contrast
 
-1. **Act I — Beaver Lake Park (Maplewood / Saint Paul, MN):**
-   - Starts at Beaver Lake Park near the wooden fishing dock.
-   - A mischievous **Cloud Monster** swoops down, steals Chia's car keys, and retreats deeper into the park, stranding the family.
-   - Chia (carrying Luka) fights her way around the park alongside Long and Owen (riding his balance bike), defeats the Cloud Monster boss, and recovers her keys.
-2. **Interlude — Getting in the Car (Cinematic):**
-   - Automated 3D cutscene of the family returning to the parking lot, loading Owen's balance bike, buckling Owen and Luka into their car seats, and pulling out onto the road.
-3. **Act II — The Drive Home (Arcade Driving):**
-   - 3D driving sequence from Beaver Lake back to the family's house.
-   - Chia steers around Minnesota road obstacles (construction cones, puddles, fallen branches, crossing Canada geese, slow traffic) while a distance-to-home bar fills up.
-4. **Finale — Surprise Birthday Party (Cinematic + Interactive):**
-   - The family arrives home to a dark, quiet house.
-   - When Chia opens the door, the lights snap on, confetti bursts, and **all of Chia's siblings** jump out for a surprise birthday party.
-   - Interactive climax: Chia blows out the candle on her birthday cake. Banner displays: **"Happy Birthday Mom!"**
+1. **World & Lighting (Godot 4 Forward+):**
+   - Physically based **ACES Filmic** tone mapping with physical `ProceduralSkyMaterial` sun disk, **SDFGI** global illumination, **Volumetric Fog**, **SSAO**, **SSIL**, **SSR** reflections, and **4K Soft Cascaded Shadows**.
+   - **In-Game Graphics Presets (`Medium` / `High` / `Ultra`):** Ships on **Ultra** by default with a one-click top-bar selector for laptops.
+   - Custom `.gdshader` effects:
+     - `shaders/realistic_water.gdshader`: Multi-wave Gerstner lake ripples, Fresnel reflection, depth absorption, screen refraction, and shoreline foam for Beaver Lake.
+     - `shaders/foliage_wind.gdshader`: Wind-swaying Minnesota maple & pine canopies with backlit subsurface translucency.
+     - `shaders/volumetric_cloud.gdshader`: Tactile, fluffy cinema-grade volumetric storm clouds with silver-lining scattering & lightning core glow ("Detective Pikachu" playful contrast!).
+     - `shaders/magic_shockwave.gdshader`: Shimmering golden-emerald refractive wave for Chia's Super Mom Wave.
 
----
-
-## 2. Art Direction & Visual Rules
-
-All 3D assets, materials, and proportions must adhere strictly to `docs/references/Solo Adventure.jpg` (`CFA v3 r2`).
-
-### 2.1 Scale & Proportions
-- **World Unit:** `1.0 Three.js unit = 1.0 meter`
-- **Reference Grid:** `0.5 m` vertical/horizontal grid for lineup verification.
-- **Stylized Proportions:** Adults are **3.2–3.5 heads tall** with warm, rounded storybook shapes.
-
-| Character | Role | Exact Height | Outfit & Key Visual Details | Gameplay / Scene Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Chia** | Mom (Player) | `1.60 m` | Long dark wavy hair, forest-green long-sleeve top, medium-blue jeans, white sneakers. **Wedding ring on LEFT ring finger.** Brown backpack/carrier. | Carries **Luka** in Act I. Controls the car in Act II. Blows out cake candle in Finale. |
-| **Long** | Dad (Companion) | `1.85 m` | Navy cap with tan brim, grey half-zip pullover, dark blue jeans, dark grey sneakers. | Follows Chia in Act I, tosses morale/coffee boosts, loads Owen's bike in Interlude. |
-| **Owen** | Son (3 yrs) | `1.05 m` | Charcoal hoodie & pushed-back cap (`#2E3038`), **eyes clear of brim**, teal pants, blue/white sneakers. | Rides a **balance bike** in Act I. Switches to **cap-off variant** for the Birthday Party Finale. |
-| **Luka** | Son (18 mos) | `0.70 m` | Navy-and-white striped onesie, dark teal/blue shoes. | Carried by Chia in Act I, buckled in car seat in Act II, clapping/cheering in Finale. |
-| **Siblings** | Relatives (10) | `1.55 m – 1.85 m` | Casual party outfits, **one distinct hue per sibling** from the Relatives palette. | Appear in the Birthday Party Finale behind furniture, then gather around the cake. |
-
-### 2.2 Shader & Rendering Rules
-- **Toon / Cel Shading:** Soft 2-band or 3-band stylized lighting with warm sunlight and cool ambient shadows.
-- **Outline Rule (STRICT):** **Ink silhouette only — NO ink lines on faces.**
-  - Implement via inverted-hull back-face extrusion (`THREE.BackSide`) on body, hair, and clothing meshes, excluding facial feature planes/decals.
-- **Color Palettes:**
-  - **Skin:** 3 warm, harmonious skin tones matching the model sheet.
-  - **Family Core:** Forest green (Chia), heather grey (Long), charcoal (`#2E3038`, Owen), teal & navy accents (Owen/Luka).
-  - **Relatives (10 Hues):** Distinct bright party colors (navy, lavender, coral-red, sky blue, goldenrod, purple, rose-pink, slate-blue, mint-green, warm-orange) assigned 1-to-1 across Chia's siblings.
+2. **Realistic 7-Head Human Proportions & Exact Scale (`1.0 unit = 1.0 meter`):**
+   - Keeps the exact real-world heights, outfits, and color identity from `Solo Adventure.jpg`, upgraded from stylized chibi proportions to **realistic anatomical 7-head adult proportions** with PBR fabric, denim, leather, hair sheen, and subtle skin subsurface scattering (`subsurf_scatter_enabled = true`):
+     - **Chia (`1.60 m`):** Long dark wavy hair, forest-green knit crewneck sweater, medium-blue denim jeans, white leather sneakers, **gold + diamond wedding ring on LEFT ring finger**, brown canvas baby carrier holding Luka in Act I.
+     - **Long (`1.85 m`):** Navy cotton baseball cap with tan suede brim, heather-grey half-zip fleece pullover, dark indigo jeans, dark grey athletic sneakers.
+     - **Owen (`1.05 m`):** Charcoal fleece hoodie & pushed-back cap (`#2E3038`, eyes clear of brim), teal joggers, royal-blue/white sneakers. Rides a **balance bike** in Act I; switches to **cap-off variant** in the Birthday Party Finale.
+     - **Luka (`0.70 m`):** Navy-and-white striped cotton onesie, soft navy/teal baby shoes.
+     - **10 Siblings (`1.56 m – 1.85 m`):** 1-to-1 distinct party outfit hues from the 10 Relatives palette.
+   - **Drop-In `.glb` Pipeline (`res://assets/models/`):** Every character and hero prop automatically loads a custom rigged `.glb` if present (with Godot `Humanoid` skeleton retargeting), and seamlessly renders high-detail realistic 7-head procedural PBR rigs out of the box. See `docs/ASSETS_GUIDE.md`.
 
 ---
 
-## 3. State Machine & Scene Architecture
+## 2. Complete 6-Scene Story Arc
 
-Global state is managed in `src/store/gameStore.ts` using **Zustand**.
-
-```ts
-export type GameScene =
-  | 'TITLE'
-  | 'LINEUP_TEST'      // Dev verification scene (0.5m grid)
-  | 'BEAVER_LAKE'      // Act I: Park exploration + Cloud Monster boss
-  | 'CAR_CUTSCENE'     // Interlude: Getting into the car
-  | 'DRIVING_HOME'     // Act II: Obstacle driving sequence
-  | 'BIRTHDAY_PARTY';  // Finale: Surprise party & candle blow-out
-```
-
-### Core Store Fields
-- `currentScene: GameScene`
-- `chiaHealth: number` (max 5, forgiving regeneration/boosts from Long)
-- `bossPhase: 1 | 2 | 3` and `bossHealth: number`
-- `hasKeys: boolean`
-- `driveProgress: number` (0 to 100)
-- `candleLit: boolean`
-- `devMode: boolean` (enables top-corner Scene Switcher for testing & family replay)
-
----
-
-## 4. Detailed Scene Specifications
-
-### 4.1 Act I: Beaver Lake Park (`BeaverLakeScene.tsx`)
-- **Environment Landmarks:**
-  - Wooden fishing dock extending over stylized Beaver Lake water.
-  - Paved lakeside walking trail looping past a picnic shelter, playground, wetlands, and parking lot.
-- **Controls (Accessible & Forgiving):**
-  - Move: `WASD` or Arrow Keys
-  - Jump / Dodge: `Space`
-  - Attack (Super Mom Wave): `Left Click` or `J` / `Enter`
-- **Enemies:**
-  - **Storm Puffs:** Small floating dark-grey clouds that hop and puff wind. Defeated in 2 hits; poof into sparkles.
-  - **Cloud Monster Boss (3 Phases):**
-    - **Phase 1 (Raindrop Rings):** Telegraphed glowing puddle rings on the ground; jump over, then strike while the boss lowers.
-    - **Phase 2 (Gust Push + Minions):** Pushes Chia gently backward along the clearing and summons 2 Storm Puffs.
-    - **Phase 3 (Dizzy Whirlwind):** Spins rapidly, becomes dizzy for 4 seconds, allowing Chia to land the finishing combo. Drops the glowing Car Keys.
-- **Companion AI:**
-  - **Luka** is parented to Chia's carrier/arms with bounce physics and giggle particles on combos.
-  - **Owen** patrols nearby along the paved path on his balance bike, ringing his bell and pointing toward the next zone.
-  - **Long** follows at a safe distance and periodically drops a floating heart/coffee pickup if Chia's health dips below 4.
-
-### 4.2 Interlude: Getting in the Car (`CarBoardingCutscene.tsx`)
-- **Duration:** ~12–15 seconds (skippable with `Esc` or `Space`).
-- **Beat Sheet:**
-  1. Wide shot of Beaver Lake parking lot; family walks toward the family car.
-  2. Chia clicks the key fob (*chirp-chirp!*, headlights flash).
-  3. Long lifts Owen's balance bike into the open trunk.
-  4. Chia and Long buckle Owen and Luka into the back seats; doors close.
-  5. Camera sweeps behind the car; engine starts; car pulls out onto the road and fades into `DRIVING_HOME`.
-
-### 4.3 Act II: The Drive Home (`DrivingHomeScene.tsx`)
-- **Gameplay:** 3-lane arcade driving along a stylized Saint Paul / Maplewood neighborhood road (trees, houses, street lamps, twilight sky).
-- **Controls:** `A`/`D` or `Left`/`Right` arrows to change lanes smoothly; optional `W`/`Up` for a gentle speed boost.
-- **Obstacles:**
-  - Orange Minnesota construction cones
-  - Lingering storm puddles (splash effect + brief slowdown)
-  - Fallen tree branches
-  - Waddling line of Canada geese crossing the road
-  - Slow neighborhood sedans
-- **Fail-Safe Rule:** No "Game Over" screen. Colliding with an obstacle triggers a comical horn honk, brief wobble, and 1.5-second slowdown, ensuring Chia always reaches home.
-- **Completion:** At `driveProgress === 100`, the car turns into the driveway and transitions to `BIRTHDAY_PARTY`.
-
-### 4.4 Finale: Surprise Birthday Party (`BirthdayPartyScene.tsx`)
-- **Opening Cutscene:**
-  - Dusk exterior shot of the house; front door opens; Chia, Long, Owen (cap-off variant), and Luka step into a dimly lit living room.
-  - After 2 seconds, lights snap on! Confetti cannons fire.
-  - All 10 siblings (in their 10 Relatives palette hues) pop up from behind the sofa, table, and kitchen island shouting **"SURPRISE!"**
-- **Interactive Climax:**
-  - Camera dollies in on the dining table with a glowing birthday cake and flickering candle(s).
-  - UI prompt: *"Hold SPACE (or Click & Hold) to Blow Out the Candle!"*
-  - Holding for 1.5 seconds bends the flame, extinguishes it with a gentle smoke curl, triggers a cheering sound effect + second confetti burst, and displays the celebratory banner:
-    - **"Happy Birthday Mom!"**
-  - Post-finale buttons: `Replay Adventure` | `Scene Select`.
-
----
-
-## 5. Folder Structure
-
-```text
-chia-adventure/
-├── docs/
-│   ├── DESIGN_BIBLE.md
-│   └── references/
-│       └── Solo Adventure.jpg
-├── src/
-│   ├── main.tsx
-│   ├── App.tsx
-│   ├── store/
-│   │   └── gameStore.ts
-│   ├── shaders/
-│   │   └── toonOutline.ts
-│   ├── entities/
-│   │   ├── characters/
-│   │   │   ├── Chia.tsx
-│   │   │   ├── Long.tsx
-│   │   │   ├── Owen.tsx
-│   │   │   ├── Luka.tsx
-│   │   │   └── Sibling.tsx
-│   │   └── enemies/
-│   │       ├── StormPuff.tsx
-│   │       └── CloudMonsterBoss.tsx
-│   ├── scenes/
-│   │   ├── TitleScene.tsx
-│   │   ├── LineupTestScene.tsx
-│   │   ├── BeaverLakeScene.tsx
-│   │   ├── CarBoardingCutscene.tsx
-│   │   ├── DrivingHomeScene.tsx
-│   │   └── BirthdayPartyScene.tsx
-│   ├── audio/
-│   │   └── soundManager.ts
-│   └── ui/
-│       ├── HUD.tsx
-│       └── DevSceneSwitcher.tsx
-└── package.json
-```
-
----
-
-## 6. Antigravity Verification Checklist
-
-Every milestone must be verified in Antigravity's built-in browser with a screenshot or video Artifact before advancing:
-
-- [x] **Milestone 0 (Scaffold):** App boots cleanly; `LineupTestScene` renders a 0.5 m grid and `DevSceneSwitcher` works.
-- [x] **Milestone 1 (Characters & Shader):** Chia (`1.60 m`), Long (`1.85 m`), Owen (`1.05 m`, `#2E3038`, cap-off toggle), and Luka (`0.70 m`) match `Solo Adventure.jpg` proportions with silhouette-only outlines (no face ink).
-- [x] **Milestone 2 (Act I — Beaver Lake):** Dock, trail, Storm Puffs, companion AI, 3-phase Cloud Monster boss, and key pickup all function end-to-end.
-- [x] **Milestone 3 (Car Cutscene & Act II Drive):** Smooth transition from parking lot cutscene to 3-lane obstacle driving and driveway arrival.
-- [x] **Milestone 4 (Finale & Audio):** Surprise reveal with 10 colorful siblings, Owen cap-off, interactive candle blow-out, "Happy Birthday Mom!" banner, and audio cues.
+1. **`TITLE` (`TitleScene`):** Golden-hour photoreal Beaver Lake fishing dock diorama with reflective lake water, swaying pines, family on the pier, and the fluffy volumetric Cloud Monster overhead dangling Chia's keys.
+2. **`LINEUP_TEST` (`LineupTestScene`):** Photoreal studio cyclorama with a `0.5 m` precision height grid (`0.0 m – 2.0 m`), orbit camera, Owen Cap On/Off toggle, 10 Siblings toggle, and live `Medium / High / Ultra` graphics switcher.
+3. **`BEAVER_LAKE` (`BeaverLakeScene` — Act I):** Realistic Beaver Lake County Park (Maplewood / Saint Paul, MN) with wooden fishing pier, shore fishing blocks, reflective lake, paved trail, picnic pavilion, playground + swing set, wetlands, rustic Trail Gate, and parking lot.
+   - Opening live swoop + crackling lightning key-snatch.
+   - Forgiving 5-heart health, Luka bouncing in Chia's carrier, Owen leading on his balance bike, Long tossing iced-coffee/heart boosts when health < 4.
+   - Storm Puffs + Trail Gate unlock + 3-Phase Cloud Monster Boss (Raindrop Rings -> Gust Push + Minions -> Dizzy Whirlwind -> cotton-candy poof + glowing Car Keys drop).
+4. **`CAR_CUTSCENE` (`CarBoardingCutscene` — Interlude):** 13-second choreographed 5-beat cinematic at the golden-hour parking lot with metallic-paint family SUV, key-fob headlight flash & chirp, Long loading Owen's balance bike into the open trunk, buckling Owen & Luka, and pulling out onto the road (skippable with `Space` / `Esc`).
+5. **`DRIVING_HOME` (`DrivingHomeScene` — Act II):** Twilight Saint Paul / Maplewood 3-lane arcade drive with wet specular asphalt, warm sodium street lamps, glowing neighborhood homes, twilight moon & stars, all 5 Minnesota obstacles (orange cones, puddles, fallen branches, waddling Canada geese, slow sedans), plus floating Gold Stars & Heart Bubbles for Backseat Giggles. Zero Game Over (comical horn honk + 1.5s slowdown).
+6. **`BIRTHDAY_PARTY` (`BirthdayPartyScene` — Finale):** Dusk arrival into a dark living room -> warm interior lights snap on with confetti cannons -> all 10 siblings in Relatives hues pop up behind the sofa and kitchen island shouting **"SURPRISE!!"** -> Owen cap-off & Luka clapping beside wrapped gifts -> camera dollies onto glowing multi-tier cake -> **Hold SPACE (or Click & Hold) for 1.5s** to bend & blow out the candles with rising smoke curls, second confetti cannon, and **"Happy Birthday Mom!"** banner + `Replay Adventure` / `Jump to Any Scene`.

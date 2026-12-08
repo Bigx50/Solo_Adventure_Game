@@ -1,26 +1,29 @@
-# Chia's Solo Adventure
+# Chia's Solo Adventure — Godot 4 Forward+ Photorealistic AAA Edition (`godot4-aaa`)
 
-A joyful, forgiving 3D family action-adventure built with **Vite + React + TypeScript + Three.js (`@react-three/fiber`, `@react-three/drei`) + Zustand**, following [docs/DESIGN_BIBLE.md](docs/DESIGN_BIBLE.md) and art reference `docs/references/Solo Adventure.jpg` (`CFA v3 r2 | Direction A: Refined`).
+> **Branch:** `godot4-aaa` (The instant-play Three.js Storybook Web Edition remains preserved on `main`.)
+> **Engine:** Godot 4.3+ Forward+ (Vulkan / D3D12) + GDScript
 
-## Scenes & Story Arc
+## Visual Direction
 
-1. **Title Screen (`TITLE`)** — Beaver Lake fishing dock diorama with Chia, Luka, Long, Owen, and the mischievous Cloud Monster.
-2. **Lineup Verification (`LINEUP_TEST`)** — Interactive `0.5 m` reference grid verifying exact heights (`Chia 1.60 m`, `Long 1.85 m`, `Owen 1.05 m`, `Luka 0.70 m`), silhouette-only ink outlines (no face ink), Owen's cap-off toggle, and the 10 Relatives palette hues.
-3. **Act I — Beaver Lake Park (`BEAVER_LAKE`)** — Wooden dock, lakeside trail, picnic shelter, playground, wetlands, companion AI (Luka in carrier, Owen on balance bike, Long tossing coffee/heart boosts), Storm Puffs, 3-phase Cloud Monster Boss, and Car Keys recovery.
-4. **Interlude — Getting in the Car (`CAR_CUTSCENE`)** — Choreographed 5-beat 3D cutscene (skippable with `Space` or `Esc`).
-5. **Act II — The Drive Home (`DRIVING_HOME`)** — Forgiving 3-lane twilight neighborhood drive past cones, puddles, fallen branches, crossing Canada geese, and slow sedans.
-6. **Finale — Surprise Birthday Party (`BIRTHDAY_PARTY`)** — Dark living room reveal, light snap-on, 10 siblings in distinct party hues, Owen cap-off, confetti bursts, and interactive candle blow-out leading to **"Happy Birthday Mom!"**.
+- **Full Photorealistic AAA World & 7-Head Humans:** Physically based ACES Filmic tone mapping, SDFGI global illumination, Volumetric Fog, SSR reflections, SSAO, SSIL, 4K soft cascaded shadows, Gerstner/Fresnel reflective Beaver Lake water (`shaders/realistic_water.gdshader`), wind-swaying Minnesota maples & pines (`shaders/foliage_wind.gdshader`), wet specular twilight asphalt, and realistic anatomical 7-head PBR rigs at exact heights (`Chia 1.60 m`, `Long 1.85 m`, `Owen 1.05 m`, `Luka 0.70 m`, and `10 Siblings`).
+- **"Detective Pikachu" Playful Contrast VFX:** Tactile, fluffy volumetric storm clouds (`shaders/volumetric_cloud.gdshader`) with crackling lightning cores and shimmering golden-emerald refraction rings (`shaders/magic_shockwave.gdshader`) for Chia's Super Mom Wave.
+- **In-Game Graphics Presets (`Medium` / `High` / `Ultra`):** Ships on **Ultra** by default with a top-right **GFX** toggle for smooth laptop play.
+- **Zero-Friction `.glb` Drop-In Pipeline:** Plays immediately out of the box with procedural 7-head PBR rigs, and auto-loads any rigged photorealistic `.glb` models dropped into `assets/models/`. See [docs/ASSETS_GUIDE.md](docs/ASSETS_GUIDE.md).
 
-## Local Development
+## How to Run on Your PC
 
-```bash
-npm install
-npm run dev
-```
+1. Install **Godot 4.3+** (Standard / Forward+ edition) from https://godotengine.org.
+2. Clone/pull branch `godot4-aaa`:
+   ```bash
+   git checkout godot4-aaa
+   ```
+3. Open Godot 4 -> **Import** -> select `project.godot` -> press **F5** to play!
 
-## Controls
+## Complete 6-Scene Arc
 
-- **Beaver Lake Park:** `WASD` / Arrow Keys to move, `Space` to jump, `Left Click` / `J` / `Enter` for **Super Mom Wave**.
-- **Drive Home:** `A`/`D` or `←`/`→` to change lanes, `W`/`↑` for a gentle boost.
-- **Birthday Finale:** Hold `Space` (or Click & Hold the prompt) for 1.5 seconds to blow out the birthday candles.
-- **Scene Switcher:** Use the top-right **Scenes** menu to jump directly to any scene or toggle audio.
+1. **Title Screen** — Golden-hour Beaver Lake fishing pier diorama.
+2. **Lineup Test (`0.5 m` Grid)** — Studio PBR height verification stage with orbit camera, Owen Cap-Off toggle, and 10 Siblings toggle.
+3. **Act I — Beaver Lake Park** — Opening lightning key-snatch swoop, Storm Puffs, unlockable Trail Gate, companion AI (Luka in carrier, Owen on balance bike, Long tossing coffee/heart boosts), and 3-phase volumetric Cloud Monster Boss.
+4. **Interlude — Getting in the Car** — 5-beat golden-hour parking lot cinematic (skippable with `Space`/`Esc`).
+5. **Act II — The Drive Home** — Twilight Maplewood 3-lane drive with wet asphalt reflections, 5 Minnesota road obstacles, Backseat Giggle stars/hearts, and zero Game Over.
+6. **Finale — Surprise Birthday Party** — Dark room reveal, lights snap on, confetti cannons, all 10 colorful siblings, Owen cap-off, clapping Luka, interactive 1.5s candle blow-out, and **"Happy Birthday Mom!"** banner.
